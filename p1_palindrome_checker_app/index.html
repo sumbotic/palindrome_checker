@@ -1,0 +1,50 @@
+<html>
+<head>
+	<title> Palindrome Checker </title>
+	<style>
+		*{font-size:50px; text-align:center; margin:auto; text-align:center;}
+		body{background-color:seashell;}
+	</style>
+</head>
+
+<body>
+	<br/>
+	<h1>Palindrome Checker</h1>
+	<br/>
+	<form onsubmit="check()">
+		<input type="text" id="str" placeholder="Enter a String"/>
+		</br></br>
+		<input type="submit" value="Check"/>
+	</form>
+	</br>
+	<h2 id="msg"></h2>
+	<script>
+		function check(){
+			event.preventDefault();
+			let str = document.getElementById("str");
+			let msg = document.getElementById("msg");
+
+			if(str.value===""){
+				alert("String cannot be empty");
+				msg.innerHTML="";
+				str.focus();
+				return;
+			}
+			if(str.value.trim()===""){
+				alert("String cannot be blank spaces");
+				msg.innerHTML="";
+				str.value="";
+				str.focus();
+				return;
+			}
+			let org = str.value;
+			let rev = org.split("").reverse().join("");
+			if(org===rev)
+				msg.innerHTML = "String is Palindrome";
+			else
+				msg.innerHTML = "String is not a Palindrome";
+
+		}
+	</script>
+</body>
+</html>
